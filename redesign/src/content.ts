@@ -600,6 +600,39 @@ export const projects: Project[] = [
     github: "https://github.com/Maropion03/Spirit-Construct-AIPM-stack",
   },
   {
+    id: "medusaos",
+    group: "tools",
+    badge: { top: "LOCAL KM · 2026.10", bottom: "MedusaOS" },
+    title: {
+      zh: "散落的想法，\n都有出处与时间。",
+      en: "Every thought,\ntraceable in time.",
+    },
+    subtitle: {
+      zh: "MedusaOS / 本地个人知识工作台",
+      en: "MedusaOS / Local personal knowledge workbench",
+    },
+    category: { zh: "知识工作台 × 原文溯源", en: "Knowledge workbench × Provenance" },
+    summary: {
+      zh: "将散落在对话与文档中的观点、决策和推断关联到原文与时间，支持带引用的问答与跨时点对比。",
+      en: "Links extracted views, decisions and inferences from scattered chats and docs back to source text and timestamps for cited Q&A and timeline diffs.",
+    },
+    detail: {
+      zh: "面向散落在各类对话与文档中的个人知识，独立设计并交付本地优先的知识工作台。将自动提取的观点、决策与推断精确锚定至原文段落与发生时间，支持带原文引用的检索问答、时间线回溯以及不同时点的观点演变对比，帮助用户随时复查“结论从何而来、何时发生变化”。",
+      en: "A local-first personal knowledge workbench designed for insights scattered across chats and documents. Anchors extracted claims, decisions and inferences to exact source excerpts and timestamps—enabling cited Q&A, chronological timelines and point-in-time comparisons to audit how conclusions evolved.",
+    },
+    role: { zh: "独立产品设计与交付 · 2026.10", en: "Solo product design & delivery · 2026.10" },
+    imageAlt: {
+      zh: "MedusaOS 本地个人知识工作台",
+      en: "MedusaOS local personal knowledge workbench",
+    },
+    metrics: [
+      { zh: "原文引用 + 时间线溯源", en: "Source Citation & Timeline" },
+      { zh: "跨时点结论演变对比", en: "Cross-Time Decision Diff" },
+      { zh: "Local-First 本地优先", en: "Local-First Architecture" },
+    ],
+    stack: ["Local-First", "Knowledge Graph", "Cited RAG", "Timeline Diff"],
+  },
+  {
     id: "financial-research",
     group: "growth",
     title: { zh: "财务舞弊深度识别研究", en: "Financial fraud detection research" },
@@ -609,23 +642,23 @@ export const projects: Project[] = [
     },
     category: { zh: "学术与架构研究", en: "Academic & system research" },
     summary: {
-      zh: "将年报检索、双通道文本分析与多 Agent 辩论结合，形成可溯源的审计线索。",
-      en: "Combining annual-report retrieval, dual-channel text analysis and multi-agent debate for traceable audit signals.",
+      zh: "结合财经新闻与年报 MD&A 设计双通道识别与带原文引用的多 Agent 复核，F1 由 0.2500 升至 0.3158。",
+      en: "Dual-channel recognition over financial news & MD&A paired with cited multi-agent review, lifting F1 from 0.2500 to 0.3158.",
     },
     detail: {
-      zh: "构建 TextCNN（短频风险）+ FinBERT（长文语义）双通道网络，结合 ChromaDB 对百份上市公司年报 MD&A 进行语义切块与靶向 RAG 检索，并设计“外部监控 → 内部审计 → 主审法官”三节点 Multi-Agent 辩论流；在 1:3 极度不平衡控制集下 F1 优于单模型基线，输出带证据引用的可溯源白盒审计报告。",
-      en: "Built a TextCNN + FinBERT dual-channel network paired with ChromaDB semantic chunking and targeted RAG over 100+ annual-report MD&A sections, orchestrated via a three-node Multi-Agent debate flow (External Monitor → Internal Auditor → Chief Judge). Outperformed single-model F1 baselines on a 1:3 imbalanced control set with white-box citation traceability.",
+      zh: "结合财经新闻与上市公司年报管理层讨论（MD&A），构建 TextCNN + FinBERT 双通道识别与 ChromaDB 靶向 RAG 检索，并设计带原文引用的多 Agent 复核机制。在论文测试集上，相较传统 BERT-CNN 拼接基线，F1 从 0.2500 提升至 0.3158，召回率从 16.67% 升至 50%（精确率从 50% 降至 23.08%），并结合消融实验系统分析高风险审计场景下漏报与误报的权衡取舍。",
+      en: "Combined financial news and annual-report MD&A into a TextCNN + FinBERT dual-channel pipeline with ChromaDB RAG and cited multi-agent verification. Against the BERT-CNN baseline on the paper test set, F1 rose from 0.2500 to 0.3158 and recall jumped from 16.67% to 50% (precision 50% → 23.08%), supported by ablation analysis of false-negative vs. false-positive trade-offs.",
     },
-    role: { zh: "核心研究员 · 架构与实验设计", en: "Core Researcher · Architecture & experiments" },
+    role: { zh: "核心研究员 · 2025.11 - 2026.03", en: "Core Researcher · 2025.11 - 2026.03" },
     diagram: "rag-arch",
     imageAlt: {
       zh: "双通道 RAG 与多智能体协同辩论架构图",
       en: "Dual-channel RAG and multi-agent debate architecture diagram",
     },
     metrics: [
-      { zh: "1:3 极度不平衡控制集", en: "1:3 Imbalanced Control Set" },
-      { zh: "F1 ↑ 领跑单模型基线", en: "F1 ↑ vs Single-Model Baseline" },
-      { zh: "100+ 份年报语料溯源", en: "100+ Annual Reports Indexed" },
+      { zh: "F1: 0.2500 → 0.3158", en: "F1: 0.2500 → 0.3158" },
+      { zh: "召回率 16.67% → 50%", en: "Recall 16.67% → 50%" },
+      { zh: "多 Agent 原文引用复核", en: "Cited Multi-Agent Audit" },
     ],
     stack: ["TextCNN", "FinBERT", "ChromaDB", "Multi-Agent", "RAG"],
   },
@@ -661,27 +694,36 @@ export const experiences: Experience[] = [
       en: "Tencent · WXG",
     },
     department: {
-      zh: "微信支付 · AI 产品",
-      en: "WeChat Pay · AI Product",
+      zh: "微信支付 · 合规规则 AI 对齐",
+      en: "WeChat Pay · Compliance AI Alignment",
     },
     role: {
-      zh: "AI 产品经理（微信支付）",
-      en: "AI Product Manager / WeChat Pay",
+      zh: "产品策划（微信支付）",
+      en: "Product Planner / WeChat Pay",
     },
     period: "2026.11 - 至今",
     summary: {
-      zh: "围绕微信支付业务场景，推进 AI 智能体与大模型应用产品设计。",
-      en: "Designing AI agents and LLM product experiences within WeChat Pay scenarios.",
+      zh: "合规规则配置 AI 自动对齐工具全量落地：完成 73 条规则 / 95 张表自动化核对，耗时由 2–3 人日降至分钟级。",
+      en: "End-to-end launch of an AI compliance rule alignment tool—auditing 100% of 73 rules / 95 tables in minutes instead of 2–3 person-days.",
     },
     metrics: [
-      { zh: "微信事业群 WXG", en: "WeChat Group (WXG)" },
-      { zh: "微信支付 AI 产品", en: "WeChat Pay AI Product" },
-      { zh: "Agent 场景落地", en: "Agent Scenario Delivery" },
+      { zh: "100% 全量核对 (73规则/95表)", en: "100% Audited (73 Rules / 95 Tables)" },
+      { zh: "耗时 2–3 人日 → 分钟级", en: "2–3 Person-Days → Minutes" },
+      { zh: "暴露 68.5% 主口径配置偏差", en: "68.5% Config Drift Exposed" },
+      { zh: "人工基准提取一致率 100%", en: "100% Benchmark Extraction" },
     ],
     bullets: [
       {
-        zh: "聚焦微信支付核心业务与服务链路，参与 AI 智能体能力规划、交互链路设计与场景化落地验证。",
-        en: "Focused on core WeChat Pay service flows, contributing to AI agent capability planning, interaction design and scenario validation.",
+        zh: "痛点与口径重构：针对微信支付 73 条合规审计规则（月均迭代 24 次）存在“文档与系统登记脱节、人工核对低效”痛点，通过排查底层血缘 SQL 纠偏初版比对方案，确立以数仓真实元数据为基准的 4 层差异核对口径与 15+ 类问题分类体系。",
+        en: "Pain-point & taxonomy redesign: Addressed doc-vs-system drift across 73 WeChat Pay compliance audit rules (~24 iterations/month) by auditing lineage SQL to correct v1 comparison logic, establishing a 4-layer warehouse-metadata reconciliation framework and 15+ issue taxonomy.",
+      },
+      {
+        zh: "方案落地与评测闭环：设计「内嵌文档无损提取 + 反纠偏 Prompt + 确定性规则引擎」混合工作流，建立人工基准 Evaluation（提取一致率 100% 并超预期发现人工漏检笔误），通过两阶段锁定匹配与级联降噪等 Bad Case 迭代显著降低误报率。",
+        en: "Hybrid workflow & eval loop: Designed a lossless embedded-doc extraction + anti-hallucination prompt + deterministic rule engine pipeline, built a gold-standard Evaluation set (100% extraction agreement, catching typos missed by manual review) and cut false positives via two-stage locked matching and cascading denoising.",
+      },
+      {
+        zh: "业务结果：完成 100%（73 条规则 / 95 张表）存量规则自动化核对，耗时由 2–3 人日降至分钟级，暴露 68.5% 规则存在主口径配置偏差（含 15 处表级漏登、3 处表名错误、49 处字段笔误等），并沉淀《AI 对齐功能方案》推动工具嵌入变更单验收流程。",
+        en: "Business impact: Automated 100% of 73 rules / 95 tables, cutting audit effort from 2–3 person-days to minutes, exposing 68.5% primary-spec config drift (15 missing tables, 3 table-name errors, 49 field typos), and embedding the tool into change-ticket acceptance.",
       },
     ],
   },
@@ -727,51 +769,15 @@ export const experiences: Experience[] = [
     ],
   },
   {
-    id: "baidu",
-    logo: logoFile("170_a_6643_8ae1b640.png"),
-    company: {
-      zh: "百度 MEG",
-      en: "Baidu MEG",
-    },
-    role: {
-      zh: "AI 产品经理",
-      en: "AI Product Manager",
-    },
-    period: "2026.04 - 2026.07",
-    summary: {
-      zh: "从选题到成片，梳理 AI 创作任务与分镜工作区。",
-      en: "AI creation workflows, from ideation to storyboard-based production.",
-    },
-    metrics: [
-      { zh: "工具入口 → 任务入口", en: "Tool → Task Entry" },
-      { zh: "全链路 Agent 规划", en: "End-to-End Agent Planning" },
-      { zh: "对话 + 分镜工作区", en: "Chat + Storyboard Studio" },
-    ],
-    bullets: [
-      {
-        zh: "面向泛知识与资讯创作者，拆解选题、脚本、分镜、素材和数字人成片链路，定位入口割裂、过程不透明与成本问题。",
-        en: "Mapped the ideation, script, storyboard, asset and digital-presenter workflow for knowledge and news creators, identifying fragmented entry points, opaque processes and cost issues.",
-      },
-      {
-        zh: "推动由工具入口升级为创作任务入口，设计 Agent 意图理解、任务规划，以及脚本、分镜、素材、配音、审核与导出 Workflow。",
-        en: "Developed the creation-task entry concept, including agent intent understanding, task planning and workflows for scripts, storyboards, assets, voice-over, review and export.",
-      },
-      {
-        zh: "设计对话 + 分镜工作区，支持进度展示、镜头级修改、影响提示和版本回退，并结合用户价值、模型成熟度与成本完成 MVP 裁剪。",
-        en: "Designed a conversation-and-storyboard workspace with progress, shot-level edits, impact notices and version rollback; scoped the MVP around user value, model readiness and cost.",
-      },
-    ],
-    department: {
-      zh: "人工智能创作产品部",
-      en: "AI Creation Products",
-    },
-  },
-  {
     id: "meituan",
     logo: logoFile("images.jpeg"),
     company: {
       zh: "美团 · 点评",
       en: "Meituan / Dianping",
+    },
+    department: {
+      zh: "核心本地商业 · 点评事业部",
+      en: "Core Local Commerce / Dianping",
     },
     role: {
       zh: "产品运营（AI / 风控方向）",
@@ -779,38 +785,34 @@ export const experiences: Experience[] = [
     },
     period: "2025.07 - 2025.09",
     summary: {
-      zh: "评论线索 Agent、用户与舆情洞察、黑灰产风险分析。",
-      en: "Comment-lead agents, user insights and risk intelligence.",
+      zh: "评论线索 Agent、1800+ 小红书用户与舆情洞察、2500+ 黑灰产风险情报防控。",
+      en: "Comment-lead agent, 1,800+ Xiaohongshu sentiment insights and 2,500+ risk intelligence operations.",
     },
     metrics: [
-      { zh: "Agent V35 · 60s → 30s", en: "Agent V35 · 60s → 30s" },
-      { zh: "周均匹配线索 300+", en: "300+ Weekly Leads" },
+      { zh: "单帖耗时 60s → 30s", en: "Per-Post Time 60s → 30s" },
+      { zh: "1800+ 小红书 · 周均 300+ 线索", en: "1,800+ XHS · 300+ Weekly Leads" },
       { zh: "2500+ 情报 · 处置 50+ 商户", en: "2,500+ Signals · 50+ Handled" },
     ],
     links: [
       {
-        label: { zh: "📄 Agent 说明文档（飞书）", en: "📄 Agent Spec Doc (Feishu)" },
+        label: { zh: "📄 评论线索 Agent 说明文档（飞书）", en: "📄 Comment-Lead Agent Doc (Feishu)" },
         url: "https://ecnucwapzdad.feishu.cn/wiki/UL8ZwG8lOi8G5rk2uBrcHTHpnxe",
       },
     ],
     bullets: [
       {
-        zh: "基于 Claude Sonnet 4.5 和 Nocode 接入美团 SSO，迭代评论线索 Agent 至 V35 并部署；结合 CoT、Few-Shot 和预览纠错，将单帖处理耗时由 60s 降至 30s。",
-        en: "Integrated a no-code comment-lead agent with Meituan SSO using Claude Sonnet 4.5, iterating to V35 and deploying it. CoT, few-shot prompts and preview correction reduced per-post processing from 60s to 30s.",
+        zh: "评论线索 Agent：基于 Claude Sonnet 4.5，针对风控运营人工筛查达人招募帖线索的任务，设计规则抽取固定字段、模型识别暗语和人工预览纠错，将结果导出为可合并的 Excel；将单帖处理时间由 60s 节约至约 30s（同批帖子对照计时），发布为内部应用并沉淀至案例广场。",
+        en: "Comment-lead agent: Built on Claude Sonnet 4.5 to automate creator-recruitment lead screening—combining rule-based field extraction, slang/code-word LLM detection and human-in-the-loop preview before Excel export. Cut per-post time from 60s to ~30s and published as an internal showcase app.",
       },
       {
-        zh: "分析 1800+ 条小红书帖子，周均匹配潜在用户 300+；通过聚类分级负面舆情，月均识别 150+ 并制定应对策略。",
-        en: "Analyzed 1,800+ Xiaohongshu posts, identifying 300+ potential users weekly. Clustered negative sentiment, identifying 150+ cases monthly and developing response strategies.",
+        zh: "用户与舆情洞察：分析 1800+ 条小红书帖子，周均匹配潜在用户 300+；通过聚类算法分级负面舆情，月均识别 150+ 并制定应对策略。",
+        en: "User & sentiment insights: Analyzed 1,800+ Xiaohongshu posts, matching 300+ potential users weekly; clustered negative sentiment to flag 150+ monthly cases with tailored response plans.",
       },
       {
-        zh: "搭建多城市社群情报网络，分析 2500+ 条风险情报，协助识别并处置 50+ 违规商户。",
-        en: "Built a multi-city community intelligence network, analyzed 2,500+ risk signals and helped identify and address 50+ non-compliant merchants.",
+        zh: "黑灰产防控：搭建多城市社群情报网络，分析 2500+ 条风险情报，协助识别并处置 50+ 违规商户。",
+        en: "Anti-fraud intelligence: Built a multi-city community risk network, analyzing 2,500+ signals to identify and resolve 50+ non-compliant merchants.",
       },
     ],
-    department: {
-      zh: "核心本地商业 · 点评事业部",
-      en: "Core Local Commerce / Dianping",
-    },
   },
   {
     id: "somark",
@@ -825,13 +827,14 @@ export const experiences: Experience[] = [
     },
     period: "2026.02 - 2026.04",
     summary: {
-      zh: "文档智能产品定义、工作流设计与端侧 Demo 交付。",
-      en: "Document intelligence, workflows and on-device demo delivery.",
+      zh: "端侧文档引擎「答于言」亚军交付、20+ 竞品拆解、SoScan 鸿蒙应用与海外 Paddle 订阅原型。",
+      en: "DaYuYan on-device engine (2nd Place), 20+ competitor teardown, SoScan HarmonyOS app and overseas Paddle billing prototype.",
     },
     metrics: [
       { zh: "AI PC 赛道创意赛亚军", en: "2nd Place · AI PC Track" },
       { zh: "拆解 20+ 文档智能产品", en: "20+ Products Analyzed" },
-      { zh: "5 类高敏文档工作流", en: "5 Sensitive-Doc Workflows" },
+      { zh: "SoScan 鸿蒙 6 模块工程", en: "SoScan HarmonyOS 6 Modules" },
+      { zh: "海外 Paddle 订阅原型", en: "Overseas Paddle Billing UI" },
     ],
     links: [
       {
@@ -846,19 +849,31 @@ export const experiences: Experience[] = [
         label: { zh: "💻 答于言端侧引擎 GitHub", en: "💻 DaYuYan Engine GitHub" },
         url: "https://github.com/Maropion03/DaYuYan-engine",
       },
+      {
+        label: { zh: "📱 SoScan 鸿蒙 HDC 演示", en: "📱 SoScan HarmonyOS HDC Demo" },
+        url: "https://github.com/Maropion03/somark-demo-hdc",
+      },
+      {
+        label: { zh: "💳 海外 SaaS 支付原型", en: "💳 Overseas Billing Prototype" },
+        url: "https://github.com/Maropion03/somark-overseas-payment-ui",
+      },
     ],
     bullets: [
       {
-        zh: "接手图片问答 Demo，重定义简历评估、合同对比、票据核验等高敏场景，重构文件解析、结构化提取与场景结论链路；引入 PDF 逐页解析与 OCR，完成前后端 Demo 和答辩交付，获 AI PC 赛道创意赛亚军。",
-        en: "Reframed an image-Q&A demo for sensitive-document tasks, rebuilding parsing, structured extraction and contextual judgments with page-by-page PDF parsing and OCR. Delivered the end-to-end demo and presentation; the project won second place in the AI PC creative track.",
+        zh: "端侧文档判断引擎「答于言」V1：接手图片问答 Demo，重定义简历评估、合同对比、票据核验等高敏场景，重构「文件解析 — 结构化提取 — 场景结论」链路；引入 PDF 逐页解析与 OCR，完成前后端 Demo 及答辩交付，获 2025 骁龙 AI 大赛 AI PC 赛道创意赛亚军。",
+        en: "DaYuYan on-device document engine V1: Reframed an image-Q&A demo for high-sensitivity resume, contract and receipt verification, rebuilding parsing → structured extraction → grounded verdict with PDF/OCR support; won 2nd Place in the Snapdragon AI PC Creative Track.",
       },
       {
-        zh: "拆解 20+ 文档智能产品，从用户任务、解析质量、复杂表格、私有化部署和 Agentic OCR 等维度形成定位与路线建议。",
-        en: "Studied 20+ document-intelligence products across user tasks, parsing quality, complex tables, private deployment and agentic OCR, informing positioning and roadmap recommendations.",
+        zh: "竞品与路线：拆解 20+ 文档智能产品，围绕用户任务、解析质量、复杂表格、私有化部署和 Agentic OCR 形成定位及路线建议。",
+        en: "Competitive landscape & roadmap: Analyzed 20+ document-intelligence products across user jobs, parsing quality, complex tables, private deployment and Agentic OCR to shape positioning.",
       },
       {
-        zh: "围绕合同、简历、研报等 5 类任务，设计触发、解析、并行分析、结果回写链路，以及状态、异常和结果回看交互。",
-        en: "Designed trigger, parsing, parallel-analysis and write-back flows for five task types, including contracts, resumes and research reports, with status, error and result-review interactions.",
+        zh: "SoScan 鸿蒙文档应用：为 SoMark 的 HDC 演示设计并实现鸿蒙应用，串联多页扫描、逐页解析、原文对照与选区追问；设计跨页框选与拖入对话的交互，交付包含扫描、结果、文档详情、聊天等 6 个模块的可构建工程。",
+        en: "SoScan HarmonyOS app: Designed and implemented a 6-module buildable HarmonyOS NEXT app for HDC—connecting multi-page scanning, page-level parsing, side-by-side source view and drag-to-chat region Q&A.",
+      },
+      {
+        zh: "海外 SaaS 订阅原型：为海外付费流程设计定价页与页脚的支付方式展示组件，并制作覆盖套餐选择、Paddle 托管结账和成功反馈的可交互 Billing 原型，明确站内选套餐与第三方结账的分工。",
+        en: "Overseas SaaS billing prototype: Designed payment-method trust strips and an interactive Billing prototype covering plan selection, Paddle hosted checkout and success feedback.",
       },
     ],
   },
@@ -875,8 +890,8 @@ export const experiences: Experience[] = [
     },
     period: "2025.11 - 2026.02",
     summary: {
-      zh: "多 Agent 评审工作台与 AI 指标助手产品规划。",
-      en: "Multi-agent review workspace and AI indicator assistant planning.",
+      zh: "多 Agent PRD 评审工作台（0→1 独立交付）与期货指标 AI 助手产品规划。",
+      en: "0→1 multi-agent PRD review workbench and PineScript AI indicator assistant planning.",
     },
     metrics: [
       { zh: "0 → 1 独立全栈交付", en: "0 → 1 Solo Delivery" },
@@ -886,7 +901,7 @@ export const experiences: Experience[] = [
     links: [
       {
         label: { zh: "🚀 PRD 评审工作台在线体验", en: "🚀 PRD Review Live Demo" },
-        url: "https://awesome-requirement-review-agent.vercel.app/single-page-shell.html",
+        url: "https://awesome-requirement-review-agent.vercel.app",
       },
       {
         label: { zh: "💻 GitHub 开源仓库", en: "💻 GitHub Repository" },
@@ -895,12 +910,12 @@ export const experiences: Experience[] = [
     ],
     bullets: [
       {
-        zh: "独立 0 → 1 完成 PRD 智能评审工作台，基于 CrewAI 搭建研发、设计、测试三类 Agent 并行评审，按 6 个维度输出结论；完成前后端、Docker 部署和导出，将初稿耗时由约 2 小时降至约 3 分钟。",
-        en: "Independently built a PRD review workspace with parallel engineering, design and QA agents in CrewAI, producing findings across six dimensions. Delivered frontend, backend, Docker deployment and export, reducing first-draft time from about two hours to about three minutes.",
+        zh: "PRD 智能评审工作台（独立 0→1）：基于 CrewAI 搭建研发、设计、测试三类 Agent 并行评审，按 6 个维度输出结论；独立完成前后端、Docker 部署及导出，以进度、日志和报告切换降低长任务不确定感，将初稿耗时由约 2 小时降至约 3 分钟。",
+        en: "PRD review workbench (solo 0→1): Built parallel engineering, design and QA agents in CrewAI scoring across six dimensions. Delivered full-stack app, Docker deployment and export, cutting initial draft review from ~2 hours to ~3 minutes.",
       },
       {
-        zh: "围绕 PineScript 生成和验证难点，规划期货指标 AI 助手的 6 个模块、25 项验收标准与 MVP，设计需求输入、流式生成、代码编辑、错误定位与解释链路。",
-        en: "Planned six modules, 25 acceptance criteria and the MVP for an AI indicator assistant, covering requirements, streaming PineScript generation, editing, error location and explanation.",
+        zh: "期货指标 AI 助手（产品规划）：围绕 PineScript 生成与验证难点，规划 6 个模块、25 项验收标准及 MVP，设计需求输入、流式生成、代码编辑、错误定位与解释链路。",
+        en: "Futures indicator AI assistant: Planned 6 modules, 25 acceptance criteria and MVP around PineScript generation & validation—covering intent input, streaming code, inline editing and error diagnosis.",
       },
     ],
   },
@@ -911,29 +926,34 @@ export const experiences: Experience[] = [
       zh: "国泰海通证券",
       en: "Guotai Haitong Securities",
     },
+    department: {
+      zh: "债务融资部",
+      en: "Debt Financing",
+    },
     role: {
       zh: "行业研究",
       en: "Industry Research",
     },
     period: "2025.09 - 2025.11",
     summary: {
-      zh: "新能源发债项目财务核查与行业研究。",
-      en: "Financial review and research for a renewable-energy bond project.",
+      zh: "三峡新能源发债前财务核查：构建机器学习偿债模型与时序风险分析，助力绿色债券申报。",
+      en: "Pre-issuance financial review for China Three Gorges Renewables—ML solvency modeling and time-series risk analysis for green bonds.",
     },
     metrics: [
-      { zh: "三峡新能源发债项目", en: "Three Gorges Bond Project" },
-      { zh: "应收账款与现金流核查", en: "Cash Flow & Solvency Review" },
+      { zh: "4703.58 亿应收 / 188.97 亿现金流", en: "¥470.4B AR / ¥18.9B Cash Flow" },
+      { zh: "回归 + 决策树偿债模型", en: "Regression & Tree Solvency Model" },
+      { zh: "助力绿色债券成功申报", en: "Green Bond Filing Supported" },
     ],
     bullets: [
       {
-        zh: "参与三峡新能源发债项目财务核查与行业研究，分析应收账款、经营现金流和偿债能力，支持发债项目材料准备。",
-        en: "Supported financial review and industry research for a China Three Gorges Renewables bond project, analyzing receivables, operating cash flow and debt-servicing capacity, and preparing project materials.",
+        zh: "模型构建与应用：独立完成三峡新能源债券发行前财务核查，运用回归分析与决策树等机器学习算法构建偿债能力分析模型，整合 4703.58 亿元应收账款、188.97 亿元经营现金流等多维数据，精准评估有息债务结构及债券利率等核心指标，为发行定价提供数据支撑。",
+        en: "Solvency modeling: Independently executed pre-issuance review for China Three Gorges Renewables using regression and decision-tree models over ¥470.36B receivables and ¥18.90B operating cash flow to benchmark debt structure and coupon pricing.",
+      },
+      {
+        zh: "风险识别：运用时序分析技术处理企业财务数据，识别客户集中度、氢能成本等潜在风险，提出优化建议并纳入发行材料，助力绿色债券成功申报。",
+        en: "Risk identification: Applied time-series analysis to flag customer concentration and hydrogen-cost risks, incorporating mitigation recommendations into the official green-bond filing.",
       },
     ],
-    department: {
-      zh: "债务融资部",
-      en: "Debt Financing",
-    },
   },
   {
     id: "shinewing",
@@ -948,17 +968,22 @@ export const experiences: Experience[] = [
     },
     period: "2024.06 - 2024.09",
     summary: {
-      zh: "库存数据分析与多家子公司的业务流看板。",
-      en: "Inventory analysis and business-flow dashboards across subsidiaries.",
+      zh: "30+ 仓库聚类异常检测、15 家子公司 BI 看板，以及 18 部门 2000+ 存货差异单据底稿编制。",
+      en: "Clustering anomaly detection across 30+ warehouses, 15-subsidiary BI dashboards and 2,000+ inventory variance workpapers.",
     },
     metrics: [
-      { zh: "聚类识别 42 处异常记录", en: "42 Anomalies Identified" },
-      { zh: "15 家子公司业务流看板", en: "15-Subsidiary Dashboards" },
+      { zh: "30+ 仓库 · 42 处监盘风险", en: "30+ Warehouses · 42 Risks" },
+      { zh: "15 家子公司 BI 可视化", en: "15-Subsidiary BI Dashboards" },
+      { zh: "18 部门 2000+ 差异单据", en: "18 Depts · 2,000+ Vouchers" },
     ],
     bullets: [
       {
-        zh: "基于库存数据聚类识别 42 处异常记录，并搭建覆盖 15 家子公司的业务流看板，支持审计复核与项目复盘。",
-        en: "Identified 42 anomalous inventory records through clustering and built business-flow dashboards spanning 15 subsidiaries to support audit review and project retrospectives.",
+        zh: "机器学习辅助风险评估：参与 30+ 间仓库存货盘点，基于聚类算法对存货数据进行异常检测，识别潜在监盘风险 42 处，制定针对性应对措施；梳理 15 家子公司监盘问题，运用 BI 工具实现数据可视化，辅助审计决策。",
+        en: "ML-assisted risk audit: Participated in 30+ warehouse counts, running clustering anomaly detection to surface 42 inventory risks and building BI dashboards across 15 subsidiaries.",
+      },
+      {
+        zh: "报表编制与底稿制作：结合条码扫描和 RFID 技术，核对母公司 18 个部门累计超 2000 张抽盘与实盘差异单据并分析差异原因；编制审定表、存货成本明细表、营业成本月波动分析表及抽凭检查表，正向推动后续财务报表调整与优化。",
+        en: "Workpapers & reporting: Reconciled 2,000+ barcode/RFID count variance slips across 18 parent-company departments and prepared lead sheets, inventory cost schedules and monthly COGS variance analyses.",
       },
     ],
   },
@@ -987,8 +1012,8 @@ export const education: Education[] = [
     },
     period: "2026.09 - 2027.06",
     note: {
-      zh: "QS 52 · 商业 GenAI / 金融科技与 AI / 预测建模",
-      en: "QS 52 · GenAI in Business, FinTech & Predictive Modeling",
+      zh: "QS 51 · 商业 GenAI / 金融科技与 AI / 预测建模 / 机器学习与社交媒体分析",
+      en: "QS 51 · GenAI in Business, FinTech & AI, Predictive Modeling & Social Media ML",
     },
   },
   {
@@ -1004,8 +1029,8 @@ export const education: Education[] = [
     },
     period: "2022.09 - 2026.06",
     note: {
-      zh: "GPA 3.86 / 5 · 专业前 10%",
-      en: "GPA 3.86 / 5 · Top 10%",
+      zh: "GPA 3.86 / 5（专业前 10%）· IELTS 6.5 · 日语 JLPT-N2",
+      en: "GPA 3.86 / 5 (Top 10%) · IELTS 6.5 · JLPT-N2",
     },
   },
 ];
