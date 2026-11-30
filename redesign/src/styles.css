@@ -2426,3 +2426,60 @@ html[lang="zh-CN"] .contact-layout h2 {
 .project-scene--financial-research .project-image-wrap {
   background: var(--paper-2);
 }
+.project-scene--oddling .project-image-wrap,
+.project-scene--nacre-motel .project-image-wrap,
+.project-scene--eval-studio .project-image-wrap,
+.project-scene--xiaohongshu .project-image-wrap {
+  background: color-mix(in srgb, var(--ink) 12%, var(--paper-2));
+}
+:root[data-theme="dark"] .project-scene--oddling .project-image-wrap,
+:root[data-theme="dark"] .project-scene--nacre-motel .project-image-wrap,
+:root[data-theme="dark"] .project-scene--eval-studio .project-image-wrap,
+:root[data-theme="dark"] .project-scene--xiaohongshu .project-image-wrap {
+  background: #171411;
+}
+.project-extra-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+.project-extra-links--compact {
+  gap: 6px;
+  margin: -4px 0 22px;
+}
+.project-extra-links--compact .evidence-link {
+  font-size: 10.5px;
+  padding: 5px 10px;
+}
+.works-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 0 0 20px;
+}
+.detail-badge-banner {
+  margin: 22px 0;
+  padding: 28px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-badge-banner span {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.detail-badge-banner strong {
+  font-size: 32px;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}

@@ -4,8 +4,18 @@ export const t = (value: LocalText, lang: Language): string => value[lang];
 const image = (name: string) =>
   `${import.meta.env.BASE_URL}images/${name}.webp`;
 
+export type ProjectGroup = "creative" | "tools" | "growth";
+
+export interface ProjectLink {
+  label: LocalText;
+  url: string;
+}
+
 export interface Project {
   id: string;
+  group: ProjectGroup;
+  featured?: boolean;
+  badge?: { top: string; bottom: string };
   title: LocalText;
   subtitle: LocalText;
   category: LocalText;
@@ -19,11 +29,14 @@ export interface Project {
   stack: string[];
   live?: string;
   github?: string;
+  links?: ProjectLink[];
 }
 
 export const projects: Project[] = [
   {
     id: "meloscape",
+    group: "creative",
+    featured: true,
     title: { zh: "让音乐，有了形状。", en: "Give sound\na little scenery." },
     subtitle: {
       zh: "Meloscape / 实时音乐可视化",
@@ -53,11 +66,151 @@ export const projects: Project[] = [
       { zh: "多平台音乐链接解析", en: "Multi-Platform Parsing" },
     ],
     stack: ["Web Audio", "Canvas", "Node.js", "Vercel"],
-    live: "https://meloscape-inn2.vercel.app",
+    live: "https://meloscape.vercel.app",
     github: "https://github.com/Maropion03/Meloscape",
   },
   {
+    id: "oddling",
+    group: "creative",
+    featured: true,
+    title: {
+      zh: "把另一个你，\n放出来。",
+      en: "Let your weird\nalter ego out.",
+    },
+    subtitle: {
+      zh: "Oddling / 怪可爱 AI 数字分身",
+      en: "Oddling / AI alter ego toy",
+    },
+    category: { zh: "C 端创意 × 轻社交裂变", en: "Consumer AI × Playful social" },
+    summary: {
+      zh: "回答 4 个怪问题盲盒生成分身，每天 15 秒一句话，看它继续长歪并掉落可晒图贴纸。",
+      en: "Answer four odd questions to hatch an untamed alter ego, mutate it in 15 seconds a day, and collect shareable stickers.",
+    },
+    detail: {
+      zh: "主打“意外感与反打卡焦虑”的 AI 数字分身养成玩具：免注册、不断签，故意“不能捏脸”以保留初次见面的惊喜。每天 15 秒完成「一句回答 → 4 槽位外观与脾气变异 → 掉落专属贴纸」闭环，好友免登录即可戳一下、贴标签并解锁双角色关系事件，已落地 PWA 与原生微信小程序双端。",
+      en: "An anti-streak AI alter ego toy built around serendipity: no signup, no streak penalties, and intentionally no face editor so the first meeting feels surprising. A 15-second daily loop mutates four visual slots and drops collectible stickers, with zero-login friend interactions and dual-character events across PWA and WeChat Mini Program.",
+    },
+    role: {
+      zh: "独立产品定义 · 贴纸刊物视觉与全栈开发",
+      en: "Solo product design · Sticker-zine visuals & full-stack build",
+    },
+    image: image("oddling"),
+    imageAlt: {
+      zh: "Oddling 怪可爱分身产品视觉海报",
+      en: "Visual poster of the Oddling AI alter ego toy",
+    },
+    metrics: [
+      { zh: "15s 每日三步留存环", en: "15s Daily 3-Step Loop" },
+      { zh: "4 槽位实时变异贴纸", en: "4-Slot Mutation & Stickers" },
+      { zh: "PWA + 微信小程序双端", en: "PWA + Mini Program" },
+    ],
+    stack: ["Next.js 16", "React 19", "PWA", "WeChat MiniProgram"],
+    live: "https://oddling-pwa.vercel.app",
+    github: "https://github.com/Maropion03/oddling-pwa",
+  },
+  {
+    id: "nacre-motel",
+    group: "creative",
+    featured: true,
+    title: {
+      zh: "把 AIGC 音乐，\n做成正式发行。",
+      en: "AIGC music,\nmastered to release.",
+    },
+    subtitle: {
+      zh: "Nacre Motel / AI 音乐人发行企划",
+      en: "Nacre Motel / AI Music Artist Releases",
+    },
+    category: { zh: "AIGC 音乐 × 发行级管线", en: "AIGC audio × Mastering pipeline" },
+    summary: {
+      zh: "以 Nacre Motel 身份在网易云正式上架 5 首爵士 / 波萨诺瓦单曲，用自建抽卡台与频谱脚本把生成变成可控工业流。",
+      en: "Five jazz & bossa nova singles officially released on NetEase Cloud Music as Nacre Motel, backed by custom prompt decks and spectral QA scripts.",
+    },
+    detail: {
+      zh: "不止于“输入 Prompt 碰运气”，而是把 AIGC 音乐做成完整的发行级管线：自建 8 张 Style 卡组抽卡工作台，编写 10 个 Python 频谱与 LRA 动态诊断脚本定量修正低频臃肿与高频衰减，完成分轨重混、中英双语译配与 −14.0 LUFS / −1.0 dBTP 发行母带，最终以超清母带 / SQ 规格正式上架网易云音乐。",
+      en: "Built a repeatable release pipeline beyond one-shot generation: an 8-card Suno style deck, 10 Python spectral/LRA diagnostic scripts to fix low-end buildup, stem remixing, bilingual lyric adaptation, and −14.0 LUFS / −1.0 dBTP mastering—shipping 5 official NetEase Cloud Music singles in Hi-Res Master & SQ quality.",
+    },
+    role: {
+      zh: "企划制作 · 音频诊断脚本 · 母带发行",
+      en: "Creative Producer · Audio QA Scripts · Mastering & Release",
+    },
+    image: image("nacre-motel"),
+    imageAlt: {
+      zh: "Nacre Motel 网易云音乐人主页及 5 首正式发行单曲列表",
+      en: "Nacre Motel artist page on NetEase Cloud Music with 5 released singles",
+    },
+    metrics: [
+      { zh: "网易云 5 首正式发行", en: "5 Official Cloud Releases" },
+      { zh: "超清母带 / −14 LUFS", en: "Hi-Res Master · −14 LUFS" },
+      { zh: "自建抽卡台 + 10 诊断脚本", en: "Style Deck + 10 QA Scripts" },
+    ],
+    stack: ["Suno", "Python Audio QA", "Stem Remix", "−14 LUFS Mastering"],
+    live: "https://music.163.com/song?id=3458727415",
+    links: [
+      {
+        label: { zh: "▶ 01 Midnight Masquerade", en: "▶ 01 Midnight Masquerade" },
+        url: "https://music.163.com/song?id=3458727415",
+      },
+      {
+        label: { zh: "▶ 02 While the Last Cups Cool", en: "▶ 02 While the Last Cups Cool" },
+        url: "https://music.163.com/song?id=3451580092",
+      },
+      {
+        label: { zh: "▶ 03 Borrowed Hour", en: "▶ 03 Borrowed Hour" },
+        url: "https://music.163.com/song?id=3451088063",
+      },
+      {
+        label: { zh: "▶ 04 Until the First Bell Rings", en: "▶ 04 Until the First Bell Rings" },
+        url: "https://music.163.com/song?id=3452413344",
+      },
+      {
+        label: { zh: "▶ 05 When the Market Shuts", en: "▶ 05 When the Market Shuts" },
+        url: "https://music.163.com/song?id=3464517775",
+      },
+    ],
+  },
+  {
+    id: "is5312",
+    group: "tools",
+    featured: true,
+    title: {
+      zh: "学代码这件事，\n合进一屏。",
+      en: "Learn Python\nin one calm screen.",
+    },
+    subtitle: {
+      zh: "IS5312 / 交互式 Python 学习工作台",
+      en: "IS5312 / Interactive Python Learning Lab",
+    },
+    category: { zh: "开源工具 × 教育工作台", en: "Open-source × Learning workbench" },
+    summary: {
+      zh: "把课件、编辑器、自动判题与错题本合进同一工作台，小红书自然传播带动 GitHub 22★。",
+      en: "Unifying guided lessons, live execution, multi-case auto-grading and review queues—earning 22 GitHub stars organically.",
+    },
+    detail: {
+      zh: "针对零基础同学在课件、编辑器与题库之间反复切换的痛点，交付 72 节交互课程、468 道练习题与 972+ 组参考测试用例校验；支持「概念 → 读代码 → 动手实验 → 独立判题」四步同屏、中英切换及本地 / Vercel 浏览器端 Python 双模式运行。小红书单帖获 107 赞 · 128 收藏并直接转化为 GitHub 22★。",
+      en: "Eliminates context-switching between slides, editors and problem sets with 72 interactive lessons, 468 exercises and 972+ verified test cases. Combines side-by-side concept cards, runnable code, auto-grading, bilingual toggle and both local and in-browser Vercel execution—driving 107 likes, 128 collects on Xiaohongshu and 22 GitHub stars.",
+    },
+    role: {
+      zh: "独立设计与全栈开发 · 22★ 开源代表作",
+      en: "Solo design & engineering · 22★ flagship open-source tool",
+    },
+    image: image("is5312"),
+    imageAlt: {
+      zh: "IS5312 Python 交互式学习工作台实际界面",
+      en: "Actual interface of the IS5312 interactive Python learning lab",
+    },
+    metrics: [
+      { zh: "★ 22 GitHub Stars", en: "★ 22 GitHub Stars" },
+      { zh: "72 节课 / 468 道题", en: "72 Lessons / 468 Tasks" },
+      { zh: "小红书 107 赞 · 128 藏", en: "XHS 107 Likes · 128 Saves" },
+    ],
+    stack: ["Python", "In-Browser Pyodide", "Auto-Grader", "Vercel"],
+    live: "https://is5312-learning-lab.vercel.app/",
+    github: "https://github.com/Maropion03/is5312-learning-lab",
+  },
+  {
     id: "dayuyan",
+    group: "tools",
+    featured: true,
     title: {
       zh: "文档之外，\n读懂问题。",
       en: "Read the document.\nUnderstand the question.",
@@ -66,10 +219,7 @@ export const projects: Project[] = [
       zh: "答于言 / 端侧文档判断引擎",
       en: "DaYuYan / On-device document intelligence",
     },
-    category: {
-      zh: "图像 × 文档理解",
-      en: "Vision meets document understanding",
-    },
+    category: { zh: "图像 × 文档理解", en: "Vision meets document understanding" },
     summary: {
       zh: "让高敏文档在本地完成解析，从结构化信息走向有依据的判断。",
       en: "From document parsing to grounded judgments, keeping sensitive files on-device.",
@@ -97,6 +247,8 @@ export const projects: Project[] = [
   },
   {
     id: "requirement-review",
+    group: "tools",
+    featured: true,
     title: {
       zh: "让不同视角，\n一起思考。",
       en: "Different perspectives.\nA better product.",
@@ -105,17 +257,14 @@ export const projects: Project[] = [
       zh: "PRD 评审助手 / 多 Agent 工作台",
       en: "Requirement Review / Multi-agent workspace",
     },
-    category: {
-      zh: "产品判断 × Agent 协作",
-      en: "Product thinking meets agent collaboration",
-    },
+    category: { zh: "产品判断 × Agent 协作", en: "Product thinking meets agent collaboration" },
     summary: {
       zh: "把研发、设计与测试的视角，放进一个过程可见的评审工作台。",
       en: "A visible review process bringing engineering, design and QA perspectives together.",
     },
     detail: {
-      zh: "基于 CrewAI 设计研发、设计和测试三类 Agent 的并行评审机制，以六个维度组织结构化结论。通过实时进度、运行日志和报告切换降低长任务的不确定感，完成前后端、Docker 部署和报告导出，将单次评审初稿由人工约 2 小时缩短至 AI 约 3 分钟。",
-      en: "Designed parallel engineering, design and QA review agents with CrewAI, organizing findings across six dimensions. Live progress, run logs and report navigation make long-running reviews transparent, cutting initial review time from ~2 hours to ~3 minutes.",
+      zh: "基于多 Agent 架构设计 6 维度并行评审机制与报告感知追问助手，结合浏览器端 PDF 文本提取与多模态流程图理解，让 AI 评审长任务过程透明可控；采用 BYOK 无状态设计零隐私顾虑，将初稿评审耗时由约 2 小时降至约 3 分钟，小红书置顶分享获 98 赞。",
+      en: "Orchestrates six concurrent review dimensions with a report-aware follow-up assistant, browser-side PDF extraction and multimodal diagram parsing. Live logs and stateless BYOK design make long-running reviews transparent and private—cutting initial review time from ~2 hours to ~3 minutes and earning 98 likes on Xiaohongshu.",
     },
     role: {
       zh: "独立 0 → 1 产品设计与全栈开发",
@@ -128,15 +277,296 @@ export const projects: Project[] = [
     },
     metrics: [
       { zh: "2h → 3min 评审提效", en: "2h → 3min Review Speedup" },
-      { zh: "6 维结构化评审结论", en: "6-Dimension Structured Output" },
-      { zh: "Multi-Agent 并行协作", en: "Multi-Agent Parallel Flow" },
+      { zh: "6 维并行 + 多模态图表", en: "6-Dim + Diagram Vision" },
+      { zh: "小红书置顶 98 赞", en: "XHS Pinned · 98 Likes" },
     ],
-    stack: ["CrewAI", "FastAPI", "SSE", "Tailwind"],
-    live: "https://awesome-requirement-review-agent.vercel.app/single-page-shell.html",
+    stack: ["FastAPI", "Vue 3", "Multi-Agent", "BYOK Stateless"],
+    live: "https://awesome-requirement-review-agent.vercel.app",
     github: "https://github.com/Maropion03/awesome-requirement-review-agent",
   },
   {
+    id: "eval-studio",
+    group: "tools",
+    featured: true,
+    title: {
+      zh: "实验像实验室，\n汇报像决策书。",
+      en: "Experiment like a lab.\nReport like a bureau.",
+    },
+    subtitle: {
+      zh: "Eval Studio v2 / 双视觉模式回归评测台",
+      en: "Eval Studio v2 / Dual-mode prompt testbench",
+    },
+    category: { zh: "模型评估 × 双态 UI", en: "Model eval × Dual-mode UI" },
+    summary: {
+      zh: "面向 AI PM 的 Prompt 回归评测台：调参用暗色 Terminal Lab，汇报切奶油纸 Bureau Report。",
+      en: "A prompt regression testbench for AI PMs: Terminal Lab for live matrix trials, Bureau Report for executive decisions.",
+    },
+    detail: {
+      zh: "针对传统评测工具过于工程师视角、高管看不懂 0.87 分数的问题，设计同一产品的两种视觉心智：实验页采用 NASA 控制室 × 彭博终端风（Terminal Lab）实时监控流式轨迹、幻觉告警与单次成本；交付结论时一键生成奶油纸 × 印章红《决策书》（Bureau Report），配合 Faithfulness / Relevance / Coherence 三维指标与 Diff 对比定位回归问题。",
+      en: "Built around product shipping decisions rather than raw engineer scores. Pairs two visual modes in one product: Terminal Lab (mission-control dark UI for live matrix trials, hallucination alerts and cost tracking) and Bureau Report (printable cream-paper Decision Book readable by engineers, compliance and CEOs alike), backed by local-first SQLite and 3-dimension diffing.",
+    },
+    role: { zh: "独立产品设计与全栈开发", en: "Independent product design & full-stack build" },
+    image: image("eval-studio-v2"),
+    imageAlt: {
+      zh: "Eval Studio v2 暗色 Terminal Lab 评测界面",
+      en: "Eval Studio v2 Terminal Lab prompt regression workspace",
+    },
+    metrics: [
+      { zh: "Terminal Lab × Bureau 双态", en: "Dual-Mode Lab × Report UI" },
+      { zh: "3 维指标 + Diff 回归", en: "3-Dim Metrics & Diff" },
+      { zh: "Local 本地优先架构", en: "Local-First Architecture" },
+    ],
+    stack: ["React 19", "TypeScript", "FastAPI", "SQLite"],
+    live: "https://eval-studio-bice.vercel.app",
+    github: "https://github.com/Maropion03/Eval-studio",
+  },
+  {
+    id: "xiaohongshu",
+    group: "growth",
+    featured: true,
+    title: {
+      zh: "用产品思维，\n做公域冷启动。",
+      en: "Build in public.\nGrow organically.",
+    },
+    subtitle: {
+      zh: "小红书「水母在写PRD」/ 社媒运营实战",
+      en: "Xiaohongshu @Medusa_PM / Build-in-Public Ops",
+    },
+    category: { zh: "社媒运营 × 增长闭环", en: "Social ops × Growth loop" },
+    summary: {
+      zh: "152 篇笔记拿到 6,879 赞藏与 32.3× 赞藏粉比，把小红书做成个人 AI 产品的冷启动试验场。",
+      en: "6,879 likes & collects across 152 notes (32.3× engagement-to-follower ratio), turning content into a live acquisition channel for shipped tools.",
+    },
+    detail: {
+      zh: "运营个人账号「水母在写PRD」（Medusa_PM），聚焦三条可复用打法：① Build in Public 产品种草→开源转化闭环（IS5312 107赞128藏→22★、ChiliChill 皮肤 123赞46藏→7★、Gradpilot 61赞→16★、PRD 评审台 98赞）；② 强网感跨界造梗（《詹姆斯加盟字节跳动》1,423赞·171藏·272评自然爆款）；③ 高收藏垂类干货（《百度 AIGC 面经》188赞·254藏，1.35× 藏赞比）与独立音乐 / AIGC 视频尝鲜内容。",
+      en: "Runs personal channel @Medusa_PM around three repeatable plays: (1) Build-in-Public funnels converting utility posts into 45+ GitHub stars across IS5312, ChiliChill Skin, Gradpilot and PRD Review; (2) crossover viral storytelling peaking at 1,423 likes & 272 comments organically; (3) high-save industry guides (1.35× save-to-like ratio) paired with indie-music aesthetics and AIGC video tests.",
+    },
+    role: {
+      zh: "账号主理人 · 内容策划与产品冷启动",
+      en: "Creator & Strategist · Content & Product Launch",
+    },
+    image: image("xiaohongshu"),
+    imageAlt: {
+      zh: "小红书账号水母在写PRD主页与置顶产品笔记",
+      en: "Xiaohongshu profile of Medusa_PM showcasing pinned AI product notes",
+    },
+    metrics: [
+      { zh: "6,879 赞藏 · 32.3× 粉赞比", en: "6,879 Likes+Saves · 32.3×" },
+      { zh: "4 帖转化 45+ GitHub ★", en: "4 Launch Posts → 45+ ★" },
+      { zh: "单篇自然爆款 1,423 赞", en: "1,423-Like Organic Viral Hit" },
+    ],
+    stack: ["Build in Public", "小红书冷启动", "爆款网感", "AIGC 视频"],
+    live: "https://www.xiaohongshu.com/user/profile/606dcdeb000000000101e8a3?tab=note",
+  },
+  {
+    id: "chilichill-skin",
+    group: "creative",
+    title: {
+      zh: "给硬核工具，\n穿上情绪皮肤。",
+      en: "Give dev tools\nan emotional skin.",
+    },
+    subtitle: {
+      zh: "ChiliChill Codex Skin / 桌面美学皮肤",
+      en: "ChiliChill Codex Skin / Desktop aesthetic mod",
+    },
+    category: { zh: "视觉皮肤 × 圈层传播", en: "Visual skinning × Community" },
+    summary: {
+      zh: "通过本机 CDP 零侵入将 Codex Desktop 重塑为《方街》乐队皮肤，小红书 123 赞直接转化 7★。",
+      en: "Non-invasive CDP visual skin turning Codex Desktop into a ChiliChill band theme—123 Xiaohongshu likes to 7 GitHub stars.",
+    },
+    detail: {
+      zh: "不修改官方应用二进制，基于本机 CDP 端口注入整窗连续背景、AIGC 乐队成员立绘与自适应可读性蒙层，保留全部原生交互流。复用官方内置签名 Node 封装为 macOS Finder 双击一键安装 `.command` 与安全回滚机制，验证了“工具情绪皮肤化 + 圈层共创”的自发传播势能。",
+      en: "Injects full-window artwork, AIGC character cutouts and adaptive readability layers into Codex Desktop via local CDP without touching signed binaries. Packaged as a zero-setup macOS double-click installer with backup and recovery—turning band fandom into 123 likes, 46 saves and 7 GitHub stars.",
+    },
+    role: { zh: "视觉二创 · 发行封装与圈层推广", en: "Visual Modding · Packaging & Launch" },
+    image: image("chilichill-skin"),
+    imageAlt: {
+      zh: "ChiliChill 方街主题 Codex 皮肤合成视觉",
+      en: "ChiliChill theme composite layer for Codex Desktop",
+    },
+    metrics: [
+      { zh: "★ 7 GitHub Stars", en: "★ 7 GitHub Stars" },
+      { zh: "小红书 123 赞 · 46 藏", en: "XHS 123 Likes · 46 Saves" },
+      { zh: "零侵入 CDP 一键安装", en: "Zero-Invasion CDP Installer" },
+    ],
+    stack: ["CDP Injection", "CSS Overlay", "AIGC Cutouts", "macOS Script"],
+    github: "https://github.com/Maropion03/chilichill-codex-skin",
+  },
+  {
+    id: "shiguang",
+    group: "creative",
+    title: {
+      zh: "为此刻的你，\n拾起一本书。",
+      en: "Pick up a book\nfor right now.",
+    },
+    subtitle: {
+      zh: "拾光 Shíguāng / AI 心境荐书",
+      en: "Shiguang / AI mood-based book curator",
+    },
+    category: { zh: "禅意视觉 × 心境推荐", en: "Zen editorial × Mood curation" },
+    summary: {
+      zh: "两分钟五道情绪题，引用原话推荐真实可查的中文书，生成适配微信 / 小红书的专属分享卡。",
+      en: "Five mood prompts in two minutes—quoting your own words to recommend Douban-verified books with custom share cards.",
+    },
+    detail: {
+      zh: "把书籍推荐从排行与销量重构为“此刻心境匹配”：采用宣纸、墨色、竹青、朱砂四色禅意排版，一页一题营造呼吸感；后端接入豆瓣校验降低 LLM 幻觉书名（实测 9/9 真实可查），结果页生成四字「你的此刻」标签与可分享 OG 预览卡。",
+      en: "Reimagines book discovery around emotional state rather than bestseller lists. Pairs minimalist paper-and-ink typography with Douban backend verification (9/9 verified titles), quoting the reader's own lines and generating custom shareable result cards.",
+    },
+    role: { zh: "独立产品设计与全栈开发", en: "Solo product design & full-stack build" },
+    image: image("shiguang"),
+    imageAlt: {
+      zh: "拾光 AI 心境荐书应用首页",
+      en: "Homepage of Shiguang AI mood book curator",
+    },
+    metrics: [
+      { zh: "9/9 豆瓣核查零幻觉", en: "9/9 Douban Verified" },
+      { zh: "2 分钟 5 题心境匹配", en: "2-Min 5-Prompt Flow" },
+      { zh: "微信 / 小红书分享卡", en: "Social Share Cards" },
+    ],
+    stack: ["Next.js 15", "TypeScript", "DeepSeek", "Vercel"],
+    live: "https://shiguang-maropion.vercel.app",
+    github: "https://github.com/Maropion03/shiguang",
+  },
+  {
+    id: "ef5560",
+    group: "tools",
+    title: {
+      zh: "用 3D 响应面，\n重塑课程复习。",
+      en: "FinTech review\nwith 3D WebGL.",
+    },
+    subtitle: {
+      zh: "EF5560 / 金融 AI 双语复习台",
+      en: "EF5560 / Bilingual FinTech & AI Review",
+    },
+    category: { zh: "WebGL 3D × 知识工具", en: "WebGL 3D × Study tool" },
+    summary: {
+      zh: "首页内置 Three.js WebGL 预测响应面，整合 11 讲双语笔记、诊断题与 A/B 交互原卷。",
+      en: "Features an interactive Three.js WebGL prediction surface alongside 11 bilingual lectures, diagnostics and interactive practice exams.",
+    },
+    detail: {
+      zh: "为香港城市大学 EF5560（FinTech and AI in Finance）打造的构成主义风格双语复习站：用 Three.js Shader 实时绘制线性/非线性预测曲面作为视觉锚点，打通诊断题、11 讲核心笔记、32 选择 + 10 简答题库与 A/B 交互练习卷，浏览器 localStorage 本地留存进度。",
+      en: "A Bauhaus-inspired bilingual study workspace for CityUHK EF5560. Renders an interactive linear vs. nonlinear Three.js WebGL response surface on the hero and connects 11 structured lectures, 42 questions and interactive past papers with zero-login localStorage persistence.",
+    },
+    role: { zh: "独立设计与前端开发 · 2★", en: "Solo design & frontend · 2★" },
+    image: image("ef5560"),
+    imageAlt: {
+      zh: "EF5560 金融 AI 双语复习台与 Three.js 3D 预测响应面",
+      en: "EF5560 bilingual FinTech study site with Three.js 3D surface",
+    },
+    metrics: [
+      { zh: "Three.js WebGL 3D 曲面", en: "Three.js WebGL 3D Surface" },
+      { zh: "11 讲中英双语闭环", en: "11 Bilingual Lectures" },
+      { zh: "★ 2 GitHub Stars", en: "★ 2 GitHub Stars" },
+    ],
+    stack: ["Three.js", "WebGL Shader", "JavaScript", "Vercel"],
+    live: "https://ef5560-review.vercel.app/",
+    github: "https://github.com/Maropion03/ef5560-review",
+  },
+  {
+    id: "gradpilot",
+    group: "tools",
+    badge: { top: "16★ · AGENT SKILL", bottom: "Gradpilot" },
+    title: {
+      zh: "为真实决策写的\n留学策略 Skill。",
+      en: "Graduate strategy\nas an Agent Skill.",
+    },
+    subtitle: {
+      zh: "Gradpilot / 开源留学申请策略 Skill",
+      en: "Gradpilot / Graduate Application Agent Skill",
+    },
+    category: { zh: "Agent Skill × 决策框架", en: "Agent Skill × Strategy framework" },
+    summary: {
+      zh: "面向 Claude Code 与 Codex 的结构化背景评估、选校分层与 SOP 定位 Skill，获 16★ 与小红书置顶 61 赞。",
+      en: "A reusable Agent/CLI skill for profile evaluation, school tiering and SOP strategy—earning 16 GitHub stars and 61 pinned Xiaohongshu likes.",
+    },
+    detail: {
+      zh: "“为真实申请决策而写，不提供空泛鼓励。”将零散的硕博申请方法论封装为模块化 `SKILL.md` + 按需加载的评分参考库，支持中英双语与 Claude Code / Codex / 自定义 Host 一键安装，小红书置顶种草后持续获得开源 Star 与 Fork。",
+      en: "Distills graduate-admissions strategy into a modular SKILL.md and on-demand rubrics for Claude Code, Codex and custom CLI hosts. Covers profile audits, school tiering, SOP positioning and timelines in ZH/EN—earning 16 stars organically.",
+    },
+    role: { zh: "开源作者 · 16★ 高星 Skill", en: "Open-source author · 16★ Agent Skill" },
+    imageAlt: {
+      zh: "Gradpilot 开源留学策略 Skill",
+      en: "Gradpilot open-source graduate application skill",
+    },
+    metrics: [
+      { zh: "★ 16 GitHub Stars", en: "★ 16 GitHub Stars" },
+      { zh: "小红书置顶 61 赞", en: "XHS Pinned · 61 Likes" },
+      { zh: "Codex / Claude Code 双兼容", en: "Codex & Claude Code Ready" },
+    ],
+    stack: ["Agent Skill", "SKILL.md", "Claude Code", "Codex CLI"],
+    github: "https://github.com/Maropion03/gradpilot",
+  },
+  {
+    id: "uiux-master-os",
+    group: "tools",
+    badge: { top: "220+ SOURCES", bottom: "UI / UX OS" },
+    title: {
+      zh: "把设计审美，\n蒸馏成行业 OS。",
+      en: "Design taste,\ndistilled into an OS.",
+    },
+    subtitle: {
+      zh: "Web UI/UX Design Master OS / 设计知识 Skill",
+      en: "Web UI/UX Design Master OS / Design Skill",
+    },
+    category: { zh: "设计系统 × 知识工程", en: "Design systems × Knowledge OS" },
+    summary: {
+      zh: "从 220+ 一手信源蒸馏 14 位大师、72 款工具决策树、92 条术语与 7 维 Agentic 设计协议。",
+      en: "Distilled from 220+ primary sources covering 14 design pioneers, 72 tool decision trees, 92 glossary terms and a 7-dim agentic protocol.",
+    },
+    detail: {
+      zh: "将资深 UI/UX 设计师的心智模型系统化为可装载到 AI 编程代理的行业 OS：包含何时用 Figma vs Framer vs 代码的决策树、WCAG / ADA 无障碍法规标准、5 个底层心智模型与可独立运行的 CLI 工具树。",
+      en: "Encodes senior UI/UX mental models into an installable Claude Code industry OS, complete with Figma vs. Framer vs. Code decision trees, WCAG accessibility standards, 38 canonical books and a runnable bash CLI.",
+    },
+    role: { zh: "知识架构设计与蒸馏 · 2★", en: "Knowledge architecture & curation · 2★" },
+    imageAlt: {
+      zh: "Web UI/UX Design Master OS 知识架构",
+      en: "Web UI/UX Design Master OS knowledge system",
+    },
+    metrics: [
+      { zh: "220+ 一手设计信源", en: "220+ Primary Sources" },
+      { zh: "72 款工具决策树", en: "72 Tool Decision Trees" },
+      { zh: "92 条术语 · 7 维协议", en: "92 Terms · 7-Dim Protocol" },
+    ],
+    stack: ["Design Systems", "WCAG a11y", "Claude Code Skill", "Shell CLI"],
+    github: "https://github.com/Maropion03/web-uiux-design-master",
+  },
+  {
+    id: "ying-style-writing",
+    group: "creative",
+    title: {
+      zh: "把网络热梗，\n做成可控文风。",
+      en: "Internet satire,\nas a style Skill.",
+    },
+    subtitle: {
+      zh: "颖学抽象写作 / 中文风格化 Agent Skill",
+      en: "Ying-Style Writing / Satirical Chinese Skill",
+    },
+    category: { zh: "网感 × 风格 Prompt", en: "Meme culture × Style prompt" },
+    summary: {
+      zh: "将爆火网络文体拆解为“具象物件计数 + 财务术语反讽”的可复用写作、拆稿与教学 Skill。",
+      en: "Turns viral internet satire into a reusable Agent skill for drafting, critiquing and teaching deadpan object-counting prose.",
+    },
+    detail: {
+      zh: "“孙学写五千万美元，颖学写十二个充电宝。”将公共语境中的黑色幽默修辞结构化为 Codex / Claude Code 写作 Skill，支持短帖与长文创作、原稿诊断及写作教学，并配套创作高反差 AIGC 视觉封面。",
+      en: "Deconstructs viral deadpan Chinese satire into structured prompt rules—replacing vague emotion with concrete inventory counts and corporate finance metaphors. Ships with drafting, critique and coaching modes plus custom AIGC cover art.",
+    },
+    role: { zh: "文风拆解 · Skill 编写与 AIGC 视觉", en: "Style engineering & AIGC cover art" },
+    image: image("ying-style-writing"),
+    imageAlt: {
+      zh: "颖学抽象写作 Skill AIGC 封面",
+      en: "AIGC cover art for Ying-Style Writing skill",
+    },
+    metrics: [
+      { zh: "写帖 / 拆稿 / 教学三态", en: "Draft / Critique / Coach" },
+      { zh: "强网感风格化控制", en: "Precision Style Control" },
+      { zh: "Codex / Claude Code 开源", en: "MIT Open-Source Skill" },
+    ],
+    stack: ["Style Prompting", "Agent Skill", "AIGC Visuals"],
+    github: "https://github.com/Maropion03/ying-style-writing",
+  },
+  {
     id: "spirit-construct",
+    group: "tools",
     title: { zh: "Spirit Construct / 灵构", en: "Spirit Construct" },
     subtitle: {
       zh: "Spirit Construct · 灵构 AI PM 工具箱",
@@ -166,42 +596,12 @@ export const projects: Project[] = [
       { zh: "3 大核心产品模块", en: "3 Core PM Modules" },
     ],
     stack: ["Cloudflare Pages", "Supabase OAuth", "SiliconFlow", "SSE"],
-    live: "https://spirit-construct-maropion.top/",
+    live: "https://spirit-construct-aipm-stack.pages.dev",
     github: "https://github.com/Maropion03/Spirit-Construct-AIPM-stack",
   },
   {
-    id: "eval-studio",
-    title: { zh: "Eval Studio", en: "Eval Studio" },
-    subtitle: {
-      zh: "Eval Studio · LLM 评估工作台",
-      en: "Eval Studio · LLM evaluation workspace",
-    },
-    category: { zh: "模型评估工作台", en: "Model evaluation workbench" },
-    summary: {
-      zh: "用会话隔离、三维指标和 Diff 视图，比较模型的不同回答。",
-      en: "Compare model responses with isolated sessions, three evaluation dimensions and a diff view.",
-    },
-    detail: {
-      zh: "针对模型输出难以横向比较、幻觉与推理偏差难定位的问题，设计会话隔离、本地优先的评估工作台，以 Faithfulness、Relevance 和 Coherence 三维指标及 Diff 视图帮助用户快速定位异常输出。",
-      en: "A local-first, session-isolated workspace for comparing LLM outputs, using Faithfulness, Relevance and Coherence metrics alongside a side-by-side Diff view to pinpoint hallucinations and reasoning drift.",
-    },
-    role: { zh: "独立设计与开发", en: "Independent design & development" },
-    image: image("eval-studio"),
-    imageAlt: {
-      zh: "Eval Studio 模型评估平台实际界面",
-      en: "Actual interface of Eval Studio",
-    },
-    metrics: [
-      { zh: "Diff 视图输出对比", en: "Side-by-Side Diff View" },
-      { zh: "3 维评估指标可视化", en: "3-Dimension Eval Metrics" },
-      { zh: "Local 本地优先架构", en: "Local-First Architecture" },
-    ],
-    stack: ["React + TS", "Vite", "FastAPI", "SQLite"],
-    live: "https://eval-studio-pxygyj528-maropions-projects.vercel.app",
-    github: "https://github.com/Maropion03/Eval-studio",
-  },
-  {
     id: "financial-research",
+    group: "growth",
     title: { zh: "财务舞弊深度识别研究", en: "Financial fraud detection research" },
     subtitle: {
       zh: "财务舞弊深度识别 / RAG 与多智能体协同",
